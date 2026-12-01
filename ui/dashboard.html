@@ -1,0 +1,104 @@
+<div id="token_analytics_dashboard" class="ta-dashboard">
+    <div class="ta-header">
+        <h3 class="ta-title"><i class="fa-solid fa-chart-line"></i> <span data-i18n="Token Analytics">Token Analytics</span></h3>
+        <div class="ta-filters">
+            <label>
+                <span data-i18n="Scope">Scope</span>
+                <select id="ta_scope" class="text_pole">
+                    <option value="chat" data-i18n="Current chat">Current chat</option>
+                    <option value="character" data-i18n="All chats of current character">All chats of current character</option>
+                    <option value="all" data-i18n="All characters">All characters</option>
+                </select>
+            </label>
+            <label>
+                <span data-i18n="From">From</span>
+                <input id="ta_from" type="date" class="text_pole" />
+            </label>
+            <label>
+                <span data-i18n="To">To</span>
+                <input id="ta_to" type="date" class="text_pole" />
+            </label>
+            <label>
+                <span data-i18n="Model">Model</span>
+                <select id="ta_model" class="text_pole">
+                    <option value="" data-i18n="All models">All models</option>
+                </select>
+            </label>
+            <div id="ta_rescan" class="menu_button menu_button_icon" title="Rescan" data-i18n="[title]Rescan">
+                <i class="fa-solid fa-rotate"></i>
+            </div>
+        </div>
+        <div id="ta_progress" class="ta-progress" hidden>
+            <div class="ta-progress-bar"><div id="ta_progress_fill" class="ta-progress-fill"></div></div>
+            <span id="ta_progress_label" class="ta-muted"></span>
+            <div id="ta_stop" class="menu_button menu_button_icon" data-i18n="Stop">Stop</div>
+        </div>
+        <div id="ta_notice" class="ta-notice" hidden></div>
+    </div>
+
+    <div class="ta-tabs" role="tablist">
+        <button class="ta-tab active" data-tab="overview" role="tab" data-i18n="Overview">Overview</button>
+        <button class="ta-tab" data-tab="trend" role="tab" data-i18n="Trend">Trend</button>
+        <button class="ta-tab" data-tab="breakdown" role="tab" data-i18n="Breakdown">Breakdown</button>
+        <button class="ta-tab" data-tab="compare" role="tab" data-i18n="Compare">Compare</button>
+        <button class="ta-tab" data-tab="log" role="tab" data-i18n="Log">Log</button>
+    </div>
+
+    <div class="ta-panels">
+        <section class="ta-panel active" data-panel="overview">
+            <div id="ta_overview_cards" class="ta-cards"></div>
+            <div id="ta_overview_notes" class="ta-notes"></div>
+        </section>
+
+        <section class="ta-panel" data-panel="trend">
+            <div class="ta-row">
+                <span data-i18n="X axis">X axis</span>
+                <select id="ta_trend_axis" class="text_pole">
+                    <option value="index" data-i18n="Conversation progress (message number)">Conversation progress (message number)</option>
+                    <option value="day" data-i18n="Date">Date</option>
+                </select>
+            </div>
+            <div class="ta-chart-block">
+                <h4 id="ta_trend_input_title"></h4>
+                <div class="ta-chart"><canvas id="ta_chart_input"></canvas></div>
+            </div>
+            <div class="ta-chart-block">
+                <h4 id="ta_trend_output_title"></h4>
+                <div class="ta-chart"><canvas id="ta_chart_output"></canvas></div>
+            </div>
+            <div class="ta-chart-block" id="ta_trend_cost_block">
+                <h4 id="ta_trend_cost_title"></h4>
+                <div class="ta-chart"><canvas id="ta_chart_cost"></canvas></div>
+            </div>
+        </section>
+
+        <section class="ta-panel" data-panel="breakdown">
+            <div id="ta_breakdown_summary"></div>
+            <div class="ta-chart-block">
+                <h4 data-i18n="Average input composition by character">Average input composition by character</h4>
+                <div class="ta-chart ta-chart-tall"><canvas id="ta_chart_breakdown"></canvas></div>
+            </div>
+        </section>
+
+        <section class="ta-panel" data-panel="compare">
+            <div class="ta-row">
+                <span data-i18n="Group by">Group by</span>
+                <select id="ta_compare_by" class="text_pole">
+                    <option value="character" data-i18n="Character">Character</option>
+                    <option value="model" data-i18n="Model">Model</option>
+                    <option value="chat" data-i18n="Chat">Chat</option>
+                </select>
+            </div>
+            <div class="ta-table-wrap"><table id="ta_compare_table" class="ta-table"></table></div>
+        </section>
+
+        <section class="ta-panel" data-panel="log">
+            <div class="ta-row">
+                <div id="ta_export_csv" class="menu_button menu_button_icon"><i class="fa-solid fa-file-csv"></i> <span data-i18n="Export CSV">Export CSV</span></div>
+                <div id="ta_export_json" class="menu_button menu_button_icon"><i class="fa-solid fa-file-code"></i> <span data-i18n="Export JSON">Export JSON</span></div>
+                <span id="ta_log_count" class="ta-muted"></span>
+            </div>
+            <div class="ta-table-wrap"><table id="ta_log_table" class="ta-table"></table></div>
+        </section>
+    </div>
+</div>

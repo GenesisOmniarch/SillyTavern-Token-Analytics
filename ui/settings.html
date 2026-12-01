@@ -1,0 +1,77 @@
+<div id="token_analytics_settings" class="token-analytics-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b data-i18n="Token Analytics">Token Analytics</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div class="flex-container">
+                <div id="token_analytics_open" class="menu_button menu_button_icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span data-i18n="Open dashboard">Open dashboard</span>
+                </div>
+            </div>
+
+            <label class="checkbox_label" for="token_analytics_enabled">
+                <input id="token_analytics_enabled" type="checkbox" />
+                <span data-i18n="Enable Token Analytics">Enable Token Analytics</span>
+            </label>
+
+            <hr class="sysHR" />
+            <h4 data-i18n="Aggregation">Aggregation</h4>
+
+            <label for="token_analytics_scope" data-i18n="Default scope">Default scope</label>
+            <select id="token_analytics_scope" class="text_pole">
+                <option value="chat" data-i18n="Current chat">Current chat</option>
+                <option value="character" data-i18n="All chats of current character">All chats of current character</option>
+                <option value="all" data-i18n="All characters">All characters</option>
+            </select>
+
+            <label class="checkbox_label" for="token_analytics_all_swipes">
+                <input id="token_analytics_all_swipes" type="checkbox" />
+                <span data-i18n="Include all swipes (not only the selected one)">Include all swipes (not only the selected one)</span>
+            </label>
+            <label class="checkbox_label" for="token_analytics_system">
+                <input id="token_analytics_system" type="checkbox" />
+                <span data-i18n="Include system, hidden and narrator messages">Include system, hidden and narrator messages</span>
+            </label>
+            <label class="checkbox_label" for="token_analytics_stored">
+                <input id="token_analytics_stored" type="checkbox" />
+                <span data-i18n="Prefer token counts stored in messages">Prefer token counts stored in messages</span>
+            </label>
+            <label class="checkbox_label" for="token_analytics_itemized">
+                <input id="token_analytics_itemized" type="checkbox" />
+                <span data-i18n="Import past input context from prompt itemization (this browser only)">Import past input context from prompt itemization (this browser only)</span>
+            </label>
+
+            <hr class="sysHR" />
+            <h4 data-i18n="Generation log">Generation log</h4>
+
+            <label class="checkbox_label" for="token_analytics_record">
+                <input id="token_analytics_record" type="checkbox" />
+                <span data-i18n="Record each generation (input context, output, model, time)">Record each generation (input context, output, model, time)</span>
+            </label>
+            <label class="checkbox_label" for="token_analytics_usage">
+                <input id="token_analytics_usage" type="checkbox" />
+                <span data-i18n="Read API usage (exact tokens and cache) from responses">Read API usage (exact tokens and cache) from responses</span>
+            </label>
+            <small id="token_analytics_log_count" class="token-analytics-muted"></small>
+            <div class="flex-container">
+                <div id="token_analytics_clear_log" class="menu_button menu_button_icon redWarningBG">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span data-i18n="Delete generation log">Delete generation log</span>
+                </div>
+                <div id="token_analytics_clear_cache" class="menu_button menu_button_icon">
+                    <i class="fa-solid fa-broom"></i>
+                    <span data-i18n="Clear scan cache">Clear scan cache</span>
+                </div>
+            </div>
+
+            <hr class="sysHR" />
+            <h4 data-i18n="Price overrides">Price overrides</h4>
+            <small class="token-analytics-muted" data-i18n="USD per 1M tokens, as JSON keyed by model name. Overrides the bundled price table.">USD per 1M tokens, as JSON keyed by model name. Overrides the bundled price table.</small>
+            <textarea id="token_analytics_prices" class="text_pole textarea_compact" rows="4" spellcheck="false" placeholder='{"my-model": {"input": 3, "output": 15, "cacheRead": 0.3, "cacheWrite": 3.75}}'></textarea>
+            <small id="token_analytics_prices_status" class="token-analytics-muted"></small>
+        </div>
+    </div>
+</div>
