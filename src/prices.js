@@ -7,7 +7,7 @@
 /**
  * Normalize a model name for matching:
  *  - lower case, provider prefix removed ("anthropic/claude-..." -> "claude-...")
- *  - variant suffixes removed (":free", ":thinking", "@20250514", "-20250514", "-2025-05-14", "-latest" kept for aliases)
+ *  - variant / snapshot suffixes removed (":free", ":thinking", "@20250514", "-20250514", "-2025-05-14", "-v1:0")
  *  - dots converted to hyphens ("claude-3.5-sonnet" -> "claude-3-5-sonnet", "gpt-4.1" -> "gpt-4-1")
  */
 export function normalizeModelName(model) {
@@ -20,7 +20,6 @@ export function normalizeModelName(model) {
     s = s.replace(/-(\d{8}|\d{4}-\d{2}-\d{2})$/, '');
     s = s.replace(/^(us|eu|apac|global)\.anthropic\./, '').replace(/^anthropic\./, '');
     s = s.replace(/\./g, '-');
-    s = s.replace(/-preview(-\d{2}-\d{2})?$/, '');
     return s;
 }
 
@@ -40,24 +39,30 @@ export function findPrice(table, overrides, model) {
     const aliasTarget = aliases[name] ?? aliases[normalizeModelName(name)];
     if (aliasTarget && models[aliasTarget]) return { key: aliasTarget, price: models[aliasTarget] };
     if (models[name]) return { key: name, price: models[name] };
-    const stripped = name.replace(/-latest$/, '');
-    if (models[stripped]) return { key: stripped, price: models[stripped] };
-
-    // Longest key that is a prefix of the name ("gpt-4o-mini-2024" -> "gpt-4o-mini")
-    let best = null;
-    for (const key of Object.keys(models)) {
-        if ((stripped === key || stripped.startsWith(`${key}-`)) && (!best || key.length > best.length)) best = key;
-    }
-    if (best) return { key: best, price: models[best] };
-    if (overrides) {
-        for (const key of Object.keys(overrides)) {
-            if (stripped.startsWith(`${key}-`)) return { key, price: overrides[key] };
-        }
-    }
+    // Exact match only: an unlisted model is shown as "price unknown" rather than guessed.
     return null;
 }
 
-function rateFor(price, inputTokens) {
+/**
+ * Apply scheduled list-price changes ("changes": [{ "from": "2027-01-01", ...fields }])
+ * whose start date has passed. Prices are always those in effect today, so the
+ * whole history is converted with one yardstick.
+ */
+export function priceInEffect(price, now = new Date()) {
+    let current = price;
+    if (Array.isArray(price?.changes)) {
+        const today = now.toISOString().slice(0, 10);
+        const due = price.changes.filter(c => c.from && c.from <= today).sort((a, b) => a.from.localeCompare(b.from));
+        for (const change of due) {
+            const { from, ...fields } = change;
+            current = { ...current, ...fields };
+        }
+    }
+    return current;
+}
+
+function rateFor(basePrice, inputTokens) {
+    const price = priceInEffect(basePrice);
     let rate = price;
     if (Array.isArray(price.tiers)) {
         for (const tier of price.tiers) {

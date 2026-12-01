@@ -59,11 +59,20 @@ https://github.com/GenesisOmniarch/SillyTavern-Token-Analytics
 
 実際に払った額ではなく、`prices.json` の公式定価（100万トークンあたりのドル）で換算した値です。基準日はダッシュボードに表示されます。
 
-- 価格が分からないモデルは換算せず「価格不明」として件数を表示します。
+- 価格表は次の公式ページの標準価格（Standard）を 2026-12-01 に写したものです。推定値は入れていません。
+  - Anthropic：https://platform.claude.com/docs/en/about-claude/pricing
+  - OpenAI：https://developers.openai.com/api/docs/pricing
+  - Google Gemini：https://ai.google.dev/gemini-api/docs/pricing
+  - DeepSeek：https://api-docs.deepseek.com/quick_start/pricing
+- バッチ・Flex・Priority・高速モード・データ所在地の割増、DeepSeek のオフピーク割引は使いません（DeepSeek は通常時間帯の価格）。
+- キャッシュ書き込み単価は最短のもの（Anthropic は5分、OpenAI は30分）です。書き込み料金が別にない提供元では入力単価と同じにしています。
+- 入力量で単価が変わるモデル（Claude Haiku 5.5 の10万超、OpenAI の27.2万超、Gemini 2.5 Pro / 3.1 Pro の20万超）は、1回の生成ごとの入力量で段階を選びます。
+- 公式ページで告知されている日付つきの値上げ（Gemini 3.8 / 3.6 Flash の 2027-01-01 など）は、その日から自動で新しい単価になります。
+- 価格表に無いモデル（公式の価格一覧から外れた旧モデルを含む）は推測で換算せず「価格不明」として件数を表示します。必要なら設定の「価格の上書き」で指定してください。
 - キャッシュ情報がない生成は入力をすべて通常単価で計算します（実際より高めに出ます）。入力が不明な生成は出力分のみです。
 - 換算額は保存せず、表示のたびに最新の価格表から計算し直します。
-- モデル名はプロバイダー接頭辞（`anthropic/` など）、日付付きの版名、`:free` などを取り除いてから照合します。
-- 価格は変わることがあります。使う前に各社の公式価格ページで確認し、違う場合は設定の「価格の上書き」に JSON で入力してください。
+- モデル名はプロバイダー接頭辞（`anthropic/` など）、日付付きの版名、`:free` などを取り除き、`.` を `-` に置き換えてから**完全一致**で照合します。
+- 価格は改定されることがあります。違いに気づいたら設定の「価格の上書き」に JSON で入力できます。
 
 ```json
 {"my-model": {"input": 3, "output": 15, "cacheRead": 0.3, "cacheWrite": 3.75}}
